@@ -22,6 +22,8 @@ The document has the fields:
 * **ANCILLARYDATA** - Contains miscellaneous core data, including spot locations 
 * **OBSERVATION_ID** - Who knows!
 
+> **Note on REF1 & REF2** The two arrays for reflectance have different photometric correction applied. One is for mare (dark stuff) and the other for highlands (light stuff).
+
 Sometimes you see `RAD` for radiance, but we have no need for it.  
 The two keys of interest are `REF1` & `REF2`, short for reflectance one and two.
 
