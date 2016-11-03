@@ -10,7 +10,7 @@ The repository has an `environment.yml` file that contains all the dependencies 
 While in the root of the repo directory, **run**:
  
 * `conda env create -f environment.yml`
-* `source activate bigvis`
+* `source activate selene`
 
 
 
