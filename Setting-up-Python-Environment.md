@@ -1,7 +1,15 @@
 **Downloads and setup**
-1 Download & Install Anaconda python 3.5 (https://www.continuum.io/downloads) 
-2 Download & Install Pycharm Community Edition (optional, it is the recommended IDE) (https://www.jetbrains.com/pycharm/download/)
-3 Install pip (On Fedora, you can do `yum install pip`, `sudo apt-get install pip` on Debian machines, and `brew install pip` on MacOs).
+
+1. Download & Install Anaconda python 3.5 (https://www.continuum.io/downloads) 
+2. Download & Install PyCharm Community Edition (optional, it is the recommended IDE) (https://www.jetbrains.com/pycharm/download/)
+3. Install pip
+  1. For **Debian** machines:
+     * `sudo apt-get install python-tools python-dev build-essentials`
+     * `sudo easy-install pip`
+  2. For **MacOs**
+     * `brew install pip`
+  3. For **Fedora**   
+     * `yum install pip`
 
 **Create an anaconda environment:**
 
