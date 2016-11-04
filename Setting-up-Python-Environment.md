@@ -6,9 +6,9 @@
   1. For **Debian** machines:
      * `sudo apt-get install python-tools python-dev build-essentials`
      * `sudo easy-install pip`
-  2. For **MacOs**
+  2. For **MacOs**:
      * `brew install pip`
-  3. For **Fedora**   
+  3. For **Fedora**:   
      * `yum install pip`
 
 **Create an anaconda environment:**
