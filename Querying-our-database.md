@@ -19,9 +19,11 @@ Point data uses MongoDB's [2dsphere](https://docs.mongodb.com/v3.2/core/2dsphere
 
 ### Getting values
 
-`spot_data` originally stored things like reflectance in a dict-like `{reflectance : value}` structure. The keys are exactly the same for every single field in every single point. This lead to them being removed from the database and being replaced with a list. As MongoDB stores everything exactly as they are placed in the document, this can save a large amount to space since we don't need duplicate keys in every document. Instead, we can map an index to a wavelength (index `0` is always `516.6`, `1` is `518.4`, `2` is `524.7`, etc.). Therefore, the new data structure is more like a parallel array of wavelengths and values. Wavelengths can be stored in one place and the values are stored in the database the the fields **`ref1`**, **`ref2`**, **`qa`**, **`raw`**.
+`spot_data` stored values (reflectance, raw, etc.) in a dict-like `{reflectance : value}` structure. The keys are exactly the same for every single field in every single point. Therefore, they were removed from the database and are now being stored in a list. As MongoDB stores everything exactly as they are placed in the document, this can save a large amount to space since we don't need duplicate keys in every document. Instead, we can map an index to a wavelength (index `0` is always `516.6`, `1` is `518.4`, `2` is `524.7`, etc.). The new data structure is more like a parallel array of wavelengths and values. Wavelengths can be stored in one place and the values are stored in the database as **`ref1`**, **`ref2`**, **`qa`**, **`raw`**.
 
 ~~~~python
+>>> point = client.selene.points.find_one()
+
 >>> print(point['ref1'])
 [0.0295, 0.0357, 0.0367, 0.038, 0.0385, 0.0402, 0.0409 ...
 
