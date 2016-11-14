@@ -19,7 +19,7 @@ Point data uses MongoDB's [2dsphere](https://docs.mongodb.com/v3.2/core/2dsphere
 
 ### Getting values
 
-`spot_data` originally stored things like reflectance in a dict-like `{reflectance : value}` structure. The keys are exactly the same for every single field in every single point. This lead to them being removed from the database and being replaced with a list. As MongoDB stores everything exactly as they are placed in the document, this can save a large amount to space since we don't need duplicate keys in every document. Instead, we can map an index to a wavelength (index `0` is always `516.8`, `1` is `518.3`, `2` is `522.9`, etc.). Therefore, the new data structure is more like a parallel array of wavelengths and values. Wavelengths can be stored in one place and the values are stored in the database the the fields **`ref1`**, **`ref2`**, **`qa`**, **`raw`**.
+`spot_data` originally stored things like reflectance in a dict-like `{reflectance : value}` structure. The keys are exactly the same for every single field in every single point. This lead to them being removed from the database and being replaced with a list. As MongoDB stores everything exactly as they are placed in the document, this can save a large amount to space since we don't need duplicate keys in every document. Instead, we can map an index to a wavelength (index `0` is always `516.6`, `1` is `518.4`, `2` is `524.7`, etc.). Therefore, the new data structure is more like a parallel array of wavelengths and values. Wavelengths can be stored in one place and the values are stored in the database the the fields **`ref1`**, **`ref2`**, **`qa`**, **`raw`**.
 
 ~~~~python
 >>> print(point['ref1'])
