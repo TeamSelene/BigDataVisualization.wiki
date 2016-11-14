@@ -32,3 +32,7 @@ Point data uses MongoDB's [2dsphere](https://docs.mongodb.com/v3.2/core/2dsphere
 
 >>> print(wavelengths) # stored in memory somewhere in the program
 [512.6, 518.4, 524.7, 530.4, 536.5, 542.8, 548.7, 554.5 ...
+
+Everything that was in `ancillarydata` is now in `meta` and has been left unchanged for now.
+
+
