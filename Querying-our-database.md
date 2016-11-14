@@ -27,3 +27,6 @@ Point data uses MongoDB's [2dsphere](https://docs.mongodb.com/v3.2/core/2dsphere
 
 >>> print(point['raw'])
 [3739.0, 3805.0, 3860.0, 3891.0, 3958.0, 3975.0, 3976.0 ...
+
+>> print(wavelengths) # stored in memory somewhere in the program
+[512.6, 518.4, 524.7, 530.4, 536.5, 542.8, 548.7, 554.5 ...
