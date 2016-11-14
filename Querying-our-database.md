@@ -1,0 +1,29 @@
+# The `point` Collection
+
+The `point` collection is a refactored version of `spot_data` from the original database. The fields are: **`ref1`**, **`ref2`**, **`meta`**, **`file`**, **`qa`**, **`raw`**, **`loc`**
+
+### Geospatial Queries
+Point data uses MongoDB's [2dsphere](https://docs.mongodb.com/v3.2/core/2dsphere/) index enabling [geospatial queries](https://docs.mongodb.com/v3.2/reference/operator/query-geospatial/) which are stored in `loc`. Each collection consists of documents which represents one point. **Coordinates are stored in [longitude, latitude]**
+
+~~~~shell
+> db.points.findOne()['loc']
+{ "type" : "Point", "coordinates" : [ 160.611921773, -70.7620361511 ] }
+~~~~
+
+`loc` allows us to ask questions like: "How many points are located within a circle at point `[160, -73]` with radius `5`"
+
+~~~~shell
+> db.points.find({    loc: {       $geoWithin: { $center: [[160, -73], 5] }    } }).count()
+3585
+~~~~
+
+### Getting values
+
+`spot_data` originally stored things like reflectance in a dict-like `{reflectance : value}` structure. The keys are exactly the same for every single field in every single point. This lead to them being removed from the database and being replaced with a list. As MongoDB stores everything exactly as they are placed in the document, this can save a large amount to space since we don't need duplicate keys in every document. Instead, we can map an index to a wavelength (index `0` is always `516.8`, `1` is `518.3`, `2` is `522.9`, etc.). Therefore, the new data structure is more like a parallel array of wavelengths and values. Wavelengths can be stored in one place and the values are stored in the database the the fields **`ref1`**, **`ref2`**, **`qa`**, **`raw`**.
+
+~~~~python
+>>> print(point['ref1'])
+[0.0295, 0.0357, 0.0367, 0.038, 0.0385, 0.0402, 0.0409 ...
+
+>>> print(point['raw'])
+[3739.0, 3805.0, 3860.0, 3891.0, 3958.0, 3975.0, 3976.0 ...
