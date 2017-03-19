@@ -16,9 +16,11 @@ Show only the ref1 data
 Show all points near those coordinates
 > db.images.find({"loc" : {$near:{$geometry:{"type": "Point", "coordinates" : [ 153.90251141089607, -39.585368948047375 ] }}}})
 
-Show all points within that box [bottom left lon, bottom left lat], [upper right lon, upper right lat]
+Show all points that fall within that box of loc coordinates [bottom left lon, bottom left lat], [upper right lon, upper right lat]
 > db.images.find({"loc" : {$geoWithin:{$box:[ [ 0, 0 ], [100, 100] ] }}})
 
-Show all points within that box, but only show the location data
+Show all points that fall within that box of loc coordinates  but only show the location data
 > db.images.find({"loc" : {$geoWithin:{$box:[ [ 0, 0 ], [100, 100] ] }}}, {"loc":1})
 
+Show the loc data of the first point that falls within the box
+> db.images.findOne({"loc" : {$geoWithin:{$box:[[ 0, 0 ], [100, 100]] }}}, {"loc":1})["loc"]
