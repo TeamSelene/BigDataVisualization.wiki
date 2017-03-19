@@ -17,8 +17,8 @@ Show all points near those coordinates
 > db.images.find({"loc" : {$near:{$geometry:{"type": "Point", "coordinates" : [ 153.90251141089607, -39.585368948047375 ] }}}})
 
 Show all points within that box [bottom left lon, bottom left lat], [upper right lon, upper right lat]
-> db.images.find({"loc" : {$geoWithin:{$box:[[ 0, 0 ], [100, 100]] }}})
+> db.images.find({"loc" : {$geoWithin:{$box:[ [ 0, 0 ], [100, 100] ] }}})
 
 Show all points within that box, but only show the location data
-> db.images.find({"loc" : {$geoWithin:{$box:[[ 0, 0 ], [100, 100]] }}}, {"loc":1})
+> db.images.find({"loc" : {$geoWithin:{$box:[ [ 0, 0 ], [100, 100] ] }}}, {"loc":1})
 
