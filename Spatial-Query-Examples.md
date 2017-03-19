@@ -23,4 +23,4 @@ Show all points that fall within that box of loc coordinates  but only show the 
 > db.images.find({"loc" : {$geoWithin:{$box:[ [ 0, 0 ], [100, 100] ] }}}, {"loc":1})
 
 Show the loc data of the first point that falls within the box
-> db.images.findOne({"loc" : {$geoWithin:{$box:[ [ 0, 0 ], [100, 100] ] }}}, {"loc":1})["loc"]
+> db.images.findOne({"loc" : {$geoWithin:{$box:[ [ 0, 0 ], [100, 100] ] }}})["loc"]
